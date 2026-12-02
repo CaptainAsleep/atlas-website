@@ -60,12 +60,12 @@
         </div>
 
         <div class="fb-card" id="fb-field-card">
-          <p class="fb-eyebrow">The field</p>
+          <p class="fb-eyebrow" id="fb-field-eyebrow">The field</p>
           <p class="fb-q">How was <span class="js-field"></span>?</p>
           <div class="fb-stars" data-name="fieldRating" role="radiogroup" aria-label="Field rating"></div>
           <p class="fb-label" id="fieldRating-label"></p>
           <textarea name="fieldComment" maxlength="2000" placeholder="Anything the field should know? (optional)"></textarea>
-          <p class="fb-note" style="margin:10px 0 0;">Shared with <span class="js-field"></span> without your name.</p>
+          <p class="fb-note" style="margin:10px 0 0;">Shared with <span class="js-field-share"></span> without your name.</p>
         </div>
 
         <div class="fb-card">
@@ -125,6 +125,7 @@
       const WORDS = ["", "Rough", "Not great", "Okay", "Good", "Great"];
       const values = { fieldRating: null, atlasRating: null };
       let role = "player";
+      let isMajor = false;
 
       function setRating(name, n) {
         values[name] = n;
@@ -155,7 +156,16 @@
         let ctx;
         try { ctx = (await getCtx({ token })).data; } catch (_) { return show("fb-invalid"); }
         role = ctx.role;
-        document.querySelectorAll(".js-field").forEach((el) => (el.textContent = ctx.fieldName));
+        // Majors (2026-12-02): players rate the event and its organizer, not the venue.
+        isMajor = ctx.isMajor === true;
+        const subjectName = isMajor ? (ctx.eventTitle || ctx.fieldName) : ctx.fieldName;
+        document.querySelectorAll(".js-field").forEach((el) => (el.textContent = subjectName));
+        document.querySelectorAll(".js-field-share").forEach((el) => (el.textContent = isMajor ? (ctx.hostName || "the organizer") : ctx.fieldName));
+        if (isMajor) {
+          $("fb-field-eyebrow").textContent = "The event";
+          document.querySelector('[data-name="fieldRating"]').setAttribute("aria-label", "Event rating");
+          document.querySelector('textarea[name="fieldComment"]').placeholder = "Anything the organizer should know? (optional)";
+        }
         const form = $("fb-form");
         if (role === "owner") {
           $("fb-title").textContent = `How did Atlas do?`;
@@ -194,7 +204,7 @@
         ev.preventDefault();
         const form = ev.target;
         if ((role === "player" && !values.fieldRating) || !values.atlasRating) {
-          $("fb-error").textContent = role === "player" ? "Please pick a star rating for both the field and Atlas." : "Please pick a star rating.";
+          $("fb-error").textContent = role === "player" ? `Please pick a star rating for both the ${isMajor ? "event" : "field"} and Atlas.` : "Please pick a star rating.";
           return;
         }
         $("fb-submit").disabled = true; $("fb-submit").textContent = "Sending…"; $("fb-error").textContent = "";
