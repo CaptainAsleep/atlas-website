@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Short link: airsoftatlas.app/blackmire forwards to the Black Mire ticket
+       page. If the event ID changes, change it in all three places below. -->
+  <title>Operation Black Mire · Tickets</title>
+  <meta name="description" content="A 40-hour MILSIM from RealSim LLC. March 5–7, 2027, Avondale Scout Reservation, Clinton, LA." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#002C48" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Atlas" />
+  <meta property="og:url" content="https://airsoftatlas.app/blackmire/" />
+  <meta property="og:title" content="Operation Black Mire · Get tickets" />
+  <meta property="og:description" content="A 40-hour MILSIM from RealSim LLC. March 5–7, 2027, Avondale Scout Reservation, Clinton, LA." />
+  <meta property="og:image" content="https://airsoftatlas.app/blackmire/banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="802" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
+  <script>
+    (function () {
+      var to = new URL("https://playerapp.airsoftatlas.app/book/?e=KnMEwjytfSxaeTl6QTyC");
+      // Carry tracking tags through, but never the ticket page's own settings.
+      new URLSearchParams(location.search).forEach(function (v, k) {
+        if (k !== "e" && k !== "paid" && k !== "cancelled") to.searchParams.append(k, v);
+      });
+      location.replace(to.href);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://playerapp.airsoftatlas.app/book/?e=KnMEwjytfSxaeTl6QTyC" /></noscript>
+</head>
+<body style="margin:0; padding:48px 24px; background:#EDF0F2; color:#002C48; font-family:system-ui,sans-serif; text-align:center;">
+  <p>Taking you to Operation Black Mire tickets…</p>
+  <p><a href="https://playerapp.airsoftatlas.app/book/?e=KnMEwjytfSxaeTl6QTyC" style="color:#002C48;">Tap here if nothing happens</a></p>
+</body>
+</html>

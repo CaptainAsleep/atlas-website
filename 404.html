@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found · Atlas</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
+  <script>
+    // Short links typed with capitals or hyphens (/BlackMire, /black-mire).
+    // Handled here because two folders that differ only by capital letters
+    // can't both exist on a Mac.
+    (function () {
+      var p = location.pathname.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (p === "blackmire" && location.pathname !== "/blackmire/") location.replace("/blackmire/" + location.search);
+    })();
+  </script>
+</head>
+<body style="margin:0; padding:64px 24px; background:#EDF0F2; color:#002C48; font-family:system-ui,sans-serif; text-align:center;">
+  <h1 style="font-size:24px;">Page not found</h1>
+  <p><a href="/" style="color:#002C48;">Go to airsoftatlas.app</a></p>
+</body>
+</html>
