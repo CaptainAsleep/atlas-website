@@ -9,9 +9,9 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* Fields listed per state, counted from the Atlas field directory
-     (seed-data.mjs, 2026-11-16; closed / relocated / delisted fields excluded).
+     (seed-data.mjs, 2026-12-27; closed / relocated / delisted fields excluded).
      Update this object when the directory changes. */
-  var FIELDS = {AK:3,AL:9,AR:4,AZ:10,CA:36,CO:8,CT:2,DE:3,FL:34,GA:18,HI:4,IA:3,ID:7,IL:6,IN:8,KS:4,KY:5,LA:6,MA:1,MD:9,ME:3,MI:16,MN:2,MO:9,MS:5,MT:6,NC:12,ND:2,NE:2,NH:4,NJ:1,NM:7,NV:3,NY:2,OH:8,OK:4,OR:10,PA:11,RI:3,SC:9,SD:2,TN:9,TX:6,UT:4,VA:13,WA:1,WI:5,WV:2};
+  var FIELDS = {AK:3,AL:9,AR:4,AZ:10,CA:36,CO:8,CT:2,DE:3,FL:30,GA:18,HI:4,IA:3,ID:7,IL:6,IN:8,KS:4,KY:5,LA:6,MA:1,MD:9,ME:3,MI:16,MN:2,MO:9,MS:5,MT:6,NC:12,ND:2,NE:2,NH:4,NJ:1,NM:7,NV:3,NY:9,OH:8,OK:4,OR:10,PA:11,RI:3,SC:9,SD:2,TN:9,TX:6,UT:4,VA:13,WA:1,WI:5,WV:2};
   var NAMES = {AK:"Alaska",AL:"Alabama",AR:"Arkansas",AZ:"Arizona",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",IA:"Iowa",ID:"Idaho",IL:"Illinois",IN:"Indiana",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",MA:"Massachusetts",MD:"Maryland",ME:"Maine",MI:"Michigan",MN:"Minnesota",MO:"Missouri",MS:"Mississippi",MT:"Montana",NC:"North Carolina",ND:"North Dakota",NE:"Nebraska",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NV:"Nevada",NY:"New York",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VA:"Virginia",VT:"Vermont",WA:"Washington",WI:"Wisconsin",WV:"West Virginia",WY:"Wyoming"};
   /* Tile-grid map: [column, row] on an 11 x 8 grid */
   var GRID = {AK:[0,0],ME:[10,0],VT:[9,1],NH:[10,1],
@@ -185,6 +185,8 @@
       $("#passPlayer").textContent = money(p + fo); $("#passKeep").textContent = money(p);
       $("#absPlayer").textContent = money(p); $("#absKeep").textContent = money(p - fo);
       $("#orgPlayer").textContent = money(p + fg); $("#orgKeep").textContent = money(p); $("#orgAbsorb").textContent = money(p - fg);
+      /* split: player pays card processing (2.9% + $0.30), organizer pays the rest of the fee */
+      $("#orgSplit").textContent = money(p - (fg - Math.min(fg, Math.round((p * 0.029 + 0.3) * 100) / 100)));
       input.style.setProperty("--fill", ((p - input.min) / (input.max - input.min)) * 100 + "%");
     }
     input.addEventListener("input", update); update();

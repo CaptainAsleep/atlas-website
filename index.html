@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Atlas — Find Airsoft Fields & Events Near You</title>
-  <meta name="description" content="Find real airsoft fields and events near you, book your spot, sign waivers, and collect patches. Field owners and event organizers get booking, QR check-in, and payouts — $0 per month." />
+  <meta name="description" content="Find real airsoft fields and events near you, book your spot, sign waivers, and collect patches and trading cards. Field owners and event organizers get booking, QR check-in, and payouts — $0 per month." />
   <link rel="canonical" href="https://airsoftatlas.app/" />
   <meta name="theme-color" content="#001523" />
   <meta property="og:type" content="website" />
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=5" />
+  <link rel="stylesheet" href="site.css?v=6" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,8 @@
       <a href="#fields">Fields</a>
       <a href="#players">Players</a>
       <a href="#cards">Cards</a>
-      <a href="#owners">Field owners &amp; organizers</a>
+      <a href="#owners">Field owners</a>
+      <a href="#organizers">Organizers</a>
       <a href="#pricing">Pricing</a>
       <a href="#about">About</a>
       <a class="nav-cta" href="https://playerapp.airsoftatlas.app">Open the Player App</a>
@@ -87,6 +88,7 @@
         <div class="hero-cta" data-drift="0.04">
           <a class="btn btn-lime" href="https://playerapp.airsoftatlas.app">Open the Player App</a>
           <a class="btn btn-ghost" href="https://ownerapp.airsoftatlas.app">Open the Owners App</a>
+          <a class="btn btn-ghost" href="https://majorapp.airsoftatlas.app">Open Atlas Major</a>
         </div>
       </div>
 
@@ -112,7 +114,7 @@
             amenities, and rental info from each field.
           </p>
           <dl class="stats">
-            <div><dt>Fields listed</dt><dd><span data-count="341" id="statFields">341</span></dd></div>
+            <div><dt>Fields listed</dt><dd><span data-count="344" id="statFields">344</span></dd></div>
             <div><dt>States covered</dt><dd><span data-count="48" id="statStates">48</span></dd></div>
           </dl>
           <p class="readout" id="stateReadout" aria-live="polite">Pick a state to see how many fields are listed.</p>
@@ -140,7 +142,9 @@
             <li><h3>Book your spot</h3><p>See live capacity, book in the app, and know who else is going.</p></li>
             <li><h3>Sign waivers in the app</h3><p>Field-specific liability waivers you read and e-sign before you play. No paper, no forgetting.</p></li>
             <li><h3>Join a team</h3><p>Create or join a team, see the roster, set a home field, and rep your clan.</p></li>
-            <li><h3>Connect with other players</h3><p>Search by callsign, view profiles and patches, and add friends.</p></li>
+            <li><h3>Connect with other players</h3><p>Search by callsign, add friends, and see what they're booking, earning, and collecting in your feed.</p></li>
+            <li><h3>Show up ready</h3><p>Events can include a packing list, a schedule, and a map of the AO, all on the event page.</p></li>
+            <li><h3>Reskin the app</h3><p>Light and dark are free. Skins like M81 Woodland and Gun Metal are $0.99 each, and yours to keep.</p></li>
           </ul>
           <a class="btn btn-lime" href="https://playerapp.airsoftatlas.app">Open the Player App</a>
         </div>
@@ -192,12 +196,15 @@
         </div>
 
         <div class="cards-copy">
-          <p class="soon">Coming soon</p>
+          <p class="soon">Out now in the Player App</p>
           <h2 class="title">Your callsign. On a card.</h2>
           <p class="lede">
-            Every player gets a trading card made from their profile photo. Share it at the field
-            with a QR code, scan other players' cards, and build your deck.
+            Every player gets a trading card. Add your photo, share it at the field with a QR code,
+            scan other players' cards, and build your deck.
           </p>
+          <div class="cta-row cta-row-tight">
+            <a class="btn btn-lime" href="https://playerapp.airsoftatlas.app">Get your card</a>
+          </div>
 
           <h3 class="ladder-title">Earn your rank</h3>
           <p class="ladder-note">Play events, visit new fields, get your card collected and earn patches. Meet every goal to rank up. Ranks never go down.</p>
@@ -254,9 +261,9 @@
           <div class="phase">
             <h3 class="phase-name">Before game day</h3>
             <ul class="kit kit-tight">
-              <li><h4>Full field profile control</h4><p>Hours, amenities, rules, chrono limits, rental gear, and a photo gallery.</p></li>
+              <li><h4>Full field profile control</h4><p>Hours, amenities, rules, chrono limits, rental gear, a photo gallery, and a map of your field.</p></li>
               <li><h4>Digital waivers</h4><p>Players sign once, on their phone. No paper stacks, no separate waiver subscription.</p></li>
-              <li><h4>Event creation</h4><p>Publish a game in minutes. Save drafts, duplicate past events, and get a heads-up if a nearby field has a big game the same day.</p></li>
+              <li><h4>Event creation</h4><p>Publish a game in minutes. Save drafts, duplicate past events, set when ticket sales close, and get a heads-up if a nearby field has a big game the same day.</p></li>
             </ul>
           </div>
           <div class="phase">
@@ -264,6 +271,7 @@
             <ul class="kit kit-tight">
               <li><h4>QR check-in</h4><p>One code proves they're signed, booked, and paid. The camera stays open, one scan after another.</p></li>
               <li><h4>Live roster</h4><p>A searchable roster that updates as players check in.</p></li>
+              <li><h4>Your crew</h4><p>Add staff, assign them to events, and let them run check-in from their own sign-in.</p></li>
             </ul>
           </div>
           <div class="phase">
@@ -289,19 +297,36 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="wrap organizers" id="organizers">
-        <h3 class="subtitle">Running ops at venues you don't own?</h3>
-        <p class="lede">
-          You don't need to claim a field. Tell Atlas you organize events when you sign up,
-          and the app sets itself up around your events.
-        </p>
-        <ul class="kit kit-row">
-          <li><h4>No field required</h4><p>Enter the venue on each event. Type it in, or copy it from the Atlas field directory.</p></li>
-          <li><h4>The same game-day tools</h4><p>Online booking and payment, digital waivers, QR check-in, and a live roster.</p></li>
-          <li><h4>Payouts through Stripe</h4><p>Connect Stripe once and your ticket revenue is paid out automatically.</p></li>
-          <li><h4>Own a field too?</h4><p>One account covers both, from the same app.</p></li>
+    <!-- ================= ATLAS MAJOR ================= -->
+    <section class="section major" id="organizers">
+      <div class="wrap">
+        <div class="major-head">
+          <img class="major-icon" src="img/atlas-major.webp" alt="Atlas Major app icon" width="320" height="320" loading="lazy" data-parallax="0.05" />
+          <div>
+            <p class="major-name">New: Atlas Major</p>
+            <h2 class="title">Running ops at venues you don't own?</h2>
+            <p class="lede">
+              Atlas Major is the app for event organizers. Build the event, sell the tickets,
+              and run the gate. No field to claim, and still $0 per month.
+            </p>
+          </div>
+        </div>
+        <ul class="kit kit-row major-kit">
+          <li><h3>Teams and roles</h3><p>Set up your factions and roles, each with its own price and number of spots.</p></li>
+          <li><h3>Your own questions</h3><p>Ask for an emergency contact, who players want to be paired with, or anything else you need.</p></li>
+          <li><h3>Any venue</h3><p>Type in the location, or send a request to a field on Atlas and settle the details in the app.</p></li>
+          <li><h3>Everything players need</h3><p>Rules, a schedule, an AO map, and a packing list your crew can check at the gate.</p></li>
+          <li><h3>Waivers and check-in</h3><p>Digital waivers, QR check-in, and a live roster by team and role.</p></li>
+          <li><h3>Your crew</h3><p>Give staff their own sign-in and assign them to the events they're working.</p></li>
+          <li><h3>Discounts and payouts</h3><p>Create discount codes. Ticket revenue is paid out through Stripe.</p></li>
+          <li><h3>Sell on your own site</h3><p>Verified organizers get a button for their website, so players can buy without the app.</p></li>
         </ul>
+        <div class="cta-row">
+          <a class="btn btn-brass" href="https://majorapp.airsoftatlas.app">Open Atlas Major</a>
+          <a class="btn btn-ghost" href="#pricing">See pricing</a>
+        </div>
       </div>
     </section>
 
@@ -367,10 +392,11 @@
             </article>
             <article class="plan">
               <h3>Event organizer</h3>
-              <p class="plan-note">The fee is added at checkout by default and you keep 100% of your listed price. You can choose to absorb it instead.</p>
+              <p class="plan-note">Chosen per event. Pass the fee to players (the default), absorb it, or split it: players cover card processing and you cover the rest.</p>
               <dl>
                 <div><dt>Player pays</dt><dd id="orgPlayer">$22.00</dd></div>
                 <div><dt>You keep</dt><dd id="orgKeep" class="win">$20.00</dd></div>
+                <div><dt>You net if you split it</dt><dd id="orgSplit">$18.88</dd></div>
                 <div><dt>You net if you absorb it</dt><dd id="orgAbsorb">$18.00</dd></div>
               </dl>
               <p class="plan-fee">3.5% + $1.30 per ticket, no cap</p>
@@ -378,7 +404,7 @@
           </div>
           <p class="calc-foot">
             Free events and RSVPs never carry a fee. Unlimited fields and events, still $0 per month.
-            Choosing who pays is a one-time choice when you set up your field or organizer account.
+            Field owners choose who pays once, when they set up. Organizers choose for each event.
           </p>
         </div>
         <a class="btn btn-navy" href="https://ownerapp.airsoftatlas.app">Claim your field</a>
@@ -420,9 +446,14 @@
           <span class="door-go">Open the Player App</span>
         </a>
         <a class="door" href="https://ownerapp.airsoftatlas.app">
-          <span class="door-who">For field owners &amp; event organizers</span>
+          <span class="door-who">For field owners</span>
           <span class="door-do">Claim your field</span>
           <span class="door-go">Open the Owners App</span>
+        </a>
+        <a class="door door-major" href="https://majorapp.airsoftatlas.app">
+          <span class="door-who">For event organizers</span>
+          <span class="door-do">Run your op</span>
+          <span class="door-go">Open Atlas Major</span>
         </a>
       </div>
     </section>
@@ -431,11 +462,11 @@
   <footer class="footer">
     <div class="wrap footer-grid">
       <img src="img/atlas-mark.webp" alt="Atlas" width="72" height="72" loading="lazy" />
-      <p>Questions or feedback? <a href="https://discord.gg/4FFyd2qAs">Join our Discord</a>. It's the fastest way to reach us.</p>
+      <p>Questions or feedback? <a href="https://discord.gg/P2TMvXkznr">Join our Discord</a>. It's the fastest way to reach us.</p>
       <p class="footer-small">🇺🇸 A Veteran Owned Company</p>
     </div>
   </footer>
 
-  <script src="site.js?v=5" defer></script>
+  <script src="site.js?v=6" defer></script>
 </body>
 </html>
